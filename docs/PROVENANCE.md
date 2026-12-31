@@ -12,4 +12,4 @@ The following public repositories were reviewed as related projects. Their licen
 | [Munizada/agent-office](https://github.com/Munizada/agent-office) | A 3D workspace for local coding agents | MIT |
 | [NosytLabs/agent-office](https://github.com/NosytLabs/agent-office) | A local pixel-art dashboard for several agent runtimes | MIT |
 
-The project is independent of the agent providers and of the repositories listed above. Contributors should document new third-party material and its license at the time it is introduced. The handoff arrived without a public license. The rights holder must authorize redistribution and the release license.
+The project is independent of the agent providers and of the repositories listed above. Contributors should document new third-party material and its license at the time it is introduced. The handoff arrived without a public license. This distribution is published under the [MIT License](../LICENSE).

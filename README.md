@@ -32,4 +32,4 @@ Read the [architecture](docs/ARCHITECTURE.md), [handoff provenance](docs/PROVENA
 
 ## License
 
-MIT is proposed for the first release, pending confirmation from the rights holder.
+Released under the [MIT License](LICENSE).
