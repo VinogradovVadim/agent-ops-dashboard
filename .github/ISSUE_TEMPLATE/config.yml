@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/VinogradovVadim/agent-ops-dashboard/security/policy
+    about: Use the security policy and keep credentials and reports out of public issues.

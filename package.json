@@ -3,14 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Local dashboard for reported agent operations",
+  "description": "Local-first AI agent report dashboard for project rooms, slot occupancy, queues and human decisions",
   "license": "MIT",
+  "keywords": ["ai-agents", "coding-agents", "dashboard", "local-first", "self-hosted", "agent-monitoring", "sqlite"],
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "check": "node --check server.mjs && node --check public/app.mjs && node --check src/model.mjs && node --check src/auth.mjs && node --check src/store.mjs && node --check fixtures/demo.mjs"
+    "build:demo": "node scripts/build-demo.mjs",
+    "check": "node --check server.mjs && node --check public/app.mjs && node --check src/model.mjs && node --check src/auth.mjs && node --check src/store.mjs && node --check fixtures/demo.mjs && node --check scripts/build-demo.mjs && node --check scripts/release-notes.mjs"
   }
 }

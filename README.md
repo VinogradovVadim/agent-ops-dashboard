@@ -1,35 +1,49 @@
 # Agent Ops Dashboard
 
-A localhost dashboard for teams that collect agent operations reports. See which projects have occupied slots, what is queued, and which tasks are waiting for a decision. Open an agent to inspect its last reported task and confirmed checkpoints.
+A local-first dashboard for supervising AI coding agents across projects. See which workstations occupy slots, what is queued, and which tasks need a human decision. Open an agent to review its last reported task and confirmed checkpoints.
 
-![Synthetic demo showing the project map, agent list, and queue on desktop](docs/screenshots/desktop.png)
+[**Try the interactive demo**](https://vinogradovvadim.github.io/agent-ops-dashboard/) · [Short GIF](docs/screenshots/demo.gif) · [Русская версия](README.ru.md)
 
-[Mobile demo at 390 px](docs/screenshots/mobile.png)
+![Desktop dashboard with three project rooms, agent status, occupied slots, and a decision queue](docs/screenshots/desktop.png)
 
-## Run the synthetic demo
+[Mobile screenshot](docs/screenshots/mobile.png)
 
-Install Node.js 22.13 or later with npm, then run from the repository root.
+## Try a workflow
+
+1. Open an occupied workstation in **Compiler Lab** to see the agent's last reported task and its checkpoints.
+2. Select **Release Office** and open the pending decision under **Needs a response**.
+3. Hide or reorder a room, then reload. Your room preferences stay in your browser.
+
+The hosted demo uses fictional reports and fixed sample timestamps. It needs no account, API key, install, or access to an agent runtime.
+
+## Run locally
+
+Install Node.js 22.13 or later with npm, then run:
 
 ```sh
+git clone https://github.com/VinogradovVadim/agent-ops-dashboard.git
+cd agent-ops-dashboard
 npm start
 ```
 
-Open [127.0.0.1:4178](http://127.0.0.1:4178/). The app uses Node.js and browser APIs, with zero npm dependencies. To run the checks, use `npm run check` and `npm test`. The `PORT` environment variable selects a different local port.
+Open [127.0.0.1:4178](http://127.0.0.1:4178/). The localhost demo has no npm dependencies or build step. Set `PORT` to change the local port.
 
-The demo contains three fictional projects and a fixed set of records for that server run. The map shows observed slots, including idle agents that still occupy a slot. The queue, open decisions, and confirmed checkpoint history come from separate fields. The footer distinguishes when slots were observed, when the latest task was checked, and when the browser last read the report. Slot observations older than 15 minutes are marked as old. You can hide, restore, and reorder rooms in your browser.
+## Connect your own reports
 
-## Use your own reports
+| Mode | Use it for |
+| --- | --- |
+| **Synthetic demo** | Explore three fictional projects with sample dispatch and checkpoint history. |
+| **JSON file** | Review a sanitized snapshot you prepared. A viewer token unlocks recorded mode. |
+| **REST adapter** | Submit updates from an operator or authorized producer. A separate reporter token controls writes. SQLite stores the latest snapshot and idempotency receipts. |
 
-- For one prepared JSON snapshot, use [file mode](docs/API.md#read-a-local-json-file).
-- For ongoing submissions by an operator or an authorized adapter, use [the authenticated REST API](docs/API.md#accept-rest-reports). The local SQLite database preserves the latest accepted report and deduplication receipts across restarts.
-- Use [the snapshot contract](docs/SNAPSHOT.md) to map provider data that you are authorized to read. The starter and this release offer manual input and a documented adapter contract.
+See the [REST and file instructions](docs/API.md) and [snapshot schema](docs/SNAPSHOT.md). Your producer can use any language that sends JSON over local HTTP. Direct Codex CLI, Claude Code, and OpenCode collectors are [roadmap items](docs/ROADMAP.md).
 
-The dashboard binds only to IPv4 loopback. Recorded mode is for a single trusted workstation. It accepts approved summaries and read-only views of decisions and history. Resolving tasks and forwarding answers happen in the source system.
+Occupied slots and queues come from explicit observations. An idle agent can still hold a slot. The footer separates when slots were observed, when the latest task was checked, and when the browser read the report. In local mode, observations older than 15 minutes are marked as old. Answer pending decisions in the source system.
 
-## Development
+## Contribute
 
-Read the [architecture](docs/ARCHITECTURE.md), [handoff provenance](docs/PROVENANCE.md), [changelog](CHANGELOG.md), [contribution guide](CONTRIBUTING.md), and [security policy](SECURITY.md).
+Run `npm run check` and `npm test`. Build the static demo with `npm run build:demo`. Published GitHub releases redeploy the demo from the release tag.
 
-## License
+[Roadmap](docs/ROADMAP.md) · [Contributing](CONTRIBUTING.md) · [Architecture](docs/ARCHITECTURE.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Provenance](docs/PROVENANCE.md)
 
-Released under the [MIT License](LICENSE).
+[MIT License](LICENSE)

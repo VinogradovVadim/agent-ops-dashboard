@@ -1,6 +1,8 @@
 # Architecture
 
-The runtime is a Node.js HTTP server, a browser module, and a SQLite database for REST mode. There is no build step.
+The local runtime is a Node.js HTTP server, a browser module, and a SQLite database for REST mode. There is no build step for local use.
+
+The hosted demo uses the same browser module. The Pages build copies an explicit list of assets, generates a fictional snapshot, and pins the comparison clock to that fixture. The published files contain only the synthetic viewer and sample reports. The browser's read timestamp still records when the page read the fixture.
 
 | Layer | Location | Responsibility |
 | --- | --- | --- |
@@ -10,6 +12,7 @@ The runtime is a Node.js HTTP server, a browser module, and a SQLite database fo
 | Recorded access | `src/auth.mjs` | Separates reporter access from viewer access and manages local browser sessions. |
 | Persistence | `src/store.mjs` | Commits the current snapshot and deduplication receipt in one SQLite transaction. |
 | Viewer | `public/` | Renders room maps, queue, decisions, agent details and checkpoint history. Keeps layout preferences in browser storage. |
+| Public demo build | `scripts/build-demo.mjs` | Packages six static files under `dist/demo` for the GitHub Pages release workflow. |
 
 An operator or external adapter reduces authorized inputs to the [snapshot contract](SNAPSHOT.md). The app validates the submitted snapshot before making it available. It sorts and filters confirmed history for display and computes freshness against the reported observation time. The read timestamp belongs to the browser. The receipt timestamp records when the local API first accepted a report.
 

@@ -1,6 +1,6 @@
 import {
   agentHistory, identity, newestTask, normalizeLayout, projectRoster, slotFreshness, validateSnapshot,
-} from '/model.mjs';
+} from './model.mjs';
 
 const $ = id => document.getElementById(id);
 const labels = {
@@ -9,6 +9,8 @@ const labels = {
 };
 const clock = new Intl.DateTimeFormat(undefined, {dateStyle: 'medium', timeStyle: 'short'});
 const pageSize = 8;
+const demoClock = document.querySelector('meta[name="agent-ops-demo-clock"]')?.content;
+const observationClock = () => demoClock ? Date.parse(demoClock) : Date.now();
 const pages = {agents: 0, queue: 0, decision: 0, activity: 0, detail: 0};
 let snapshot = null;
 let lastPayload = '';
@@ -79,12 +81,14 @@ function setMode(value) {
   $('mode').hidden = false;
   $('mode').dataset.mode = mode;
   $('mode').textContent = mode === 'demo' ? 'Synthetic demo' : 'Recorded';
-  $('caption').textContent = mode === 'demo'
-    ? 'Fictional project and dispatch reports.'
-    : 'Reports submitted by your local adapter.';
+  const demoCaption = demoClock
+    ? 'Fictional reports with a fixed observation time.'
+    : 'Fictional project and dispatch reports.';
+  $('caption').textContent = mode === 'demo' ? demoCaption : 'Reports submitted by your local adapter.';
 }
 
 function layoutKey() {
+  if (demoClock) return 'agent-ops-layout-v1-demo:' + new URL('.', document.baseURI).pathname;
   return 'agent-ops-layout-v1' + (mode === 'recorded' ? '-recorded' : '');
 }
 
@@ -110,7 +114,7 @@ function focusKey(key, fallback) {
 }
 
 function renderOverview() {
-  const dispatch = slotFreshness(snapshot);
+  const dispatch = slotFreshness(snapshot, observationClock());
   const all = project === '';
   const queue = snapshot.dispatch?.queue.filter(inScope) ?? [];
   const desks = snapshot.desks.filter(inScope);
@@ -159,7 +163,7 @@ function renderRooms() {
   const roomByID = new Map(snapshot.projects.map(room => [room.id, room]));
   const cards = visible.map((id, index) => {
     const room = roomByID.get(id);
-    const roster = projectRoster(snapshot, id);
+    const roster = projectRoster(snapshot, id, observationClock());
     const card = element('article', '', 'room');
     card.dataset.theme = room.theme;
 
@@ -287,7 +291,7 @@ function renderQueue() {
   const scope = snapshot.dispatch?.queue.filter(inScope) ?? [];
   const items = pageItems('queue', scope, renderQueue);
   const capacity = $('capacity');
-  const dispatch = slotFreshness(snapshot);
+  const dispatch = slotFreshness(snapshot, observationClock());
   if (dispatch.kind === 'unknown') {
     capacity.replaceChildren(element('p', 'No slot observation has been reported. Queue is unknown.', 'empty'));
     return;
@@ -369,7 +373,7 @@ function renderDetail() {
 
 function renderDashboard() {
   const focused = document.activeElement?.dataset.key;
-  freshness = slotFreshness(snapshot).kind;
+  freshness = slotFreshness(snapshot, observationClock()).kind;
   renderOverview();
   renderRooms();
   renderAgents();
@@ -413,8 +417,9 @@ async function fetchSnapshot() {
   const controller = new AbortController();
   reading = controller;
   try {
-    const response = await fetch('/api/snapshot', {signal: controller.signal, cache: 'no-store'});
-    if (response.status === 401 || response.status === 404) {
+    const response = await fetch(demoClock ? './snapshot.json' : './api/snapshot',
+      {signal: controller.signal, cache: 'no-store'});
+    if (!demoClock && (response.status === 401 || response.status === 404)) {
       clearData();
       setMode('recorded');
       const locked = response.status === 401;
@@ -430,7 +435,9 @@ async function fetchSnapshot() {
     const changed = payload !== lastPayload;
     if (changed) {
       const first = !snapshot;
-      snapshot = validateSnapshot(JSON.parse(payload));
+      const latest = validateSnapshot(JSON.parse(payload), {now: observationClock()});
+      if (demoClock && latest.mode !== 'demo') throw new Error('Unexpected demo report mode');
+      snapshot = latest;
       setMode(snapshot.mode);
       titles = new Map(snapshot.projects.map(room => [room.id, room.title]));
       occupied = new Map((snapshot.dispatch?.active ?? []).map(slot => [identity(slot), slot]));
@@ -442,14 +449,14 @@ async function fetchSnapshot() {
     $('login').hidden = true;
     $('logout').hidden = mode !== 'recorded';
     $('dashboard-data').hidden = $('navigation').hidden = $('project-control').hidden = false;
-    if (changed || freshness !== slotFreshness(snapshot).kind) renderDashboard();
+    if (changed || freshness !== slotFreshness(snapshot, observationClock()).kind) renderDashboard();
     else renderSource();
     note();
   } catch {
     if (!controller.signal.aborted) {
       if (!snapshot && !mode) $('caption').textContent = 'The local dashboard is unavailable.';
       note(snapshot ? 'Refresh failed. The last report is still displayed.' : 'The dashboard could not read the source. Try Refresh.', true);
-      if (snapshot && freshness !== slotFreshness(snapshot).kind) renderDashboard();
+      if (snapshot && freshness !== slotFreshness(snapshot, observationClock()).kind) renderDashboard();
     }
   } finally {
     if (reading === controller) reading = null;
@@ -482,7 +489,7 @@ $('detail').addEventListener('close', () => {
 
 $('login').addEventListener('submit', async event => {
   event.preventDefault();
-  if (sessionChanging) return;
+  if (demoClock || sessionChanging) return;
   sessionChanging = true;
   reading?.abort();
   reading = null;
@@ -514,7 +521,7 @@ $('login').addEventListener('submit', async event => {
 });
 
 $('logout').addEventListener('click', async () => {
-  if (sessionChanging) return;
+  if (demoClock || sessionChanging) return;
   sessionChanging = true;
   reading?.abort();
   reading = null;
@@ -537,10 +544,12 @@ $('logout').addEventListener('click', async () => {
   }
 });
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) fetchSnapshot();
-});
 fetchSnapshot();
-setInterval(() => {
-  if (!document.hidden) fetchSnapshot();
-}, 20000);
+if (!demoClock) {
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) fetchSnapshot();
+  });
+  setInterval(() => {
+    if (!document.hidden) fetchSnapshot();
+  }, 20000);
+}

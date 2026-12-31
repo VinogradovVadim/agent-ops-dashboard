@@ -1,0 +1,23 @@
+name: Feature or adapter request
+description: Describe a workflow the dashboard should support.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Workflow and problem
+      description: What do you run today, and where do you lose time or context?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe what you would see or do in the dashboard.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Data source if applicable
+      description: Link to a documented interface and describe the minimum fields required. Use fictional examples.

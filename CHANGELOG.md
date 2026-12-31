@@ -2,8 +2,21 @@
 
 ## 0.1.0
 
-- Refined the project room map, workstation details, and room controls for keyboard, touch, and narrow screens.
-- Added a dedicated decision view and paginated agent, queue, and checkpoint views. Confirmed checkpoints may include a short outcome summary.
-- Added a recorded REST adapter with separate viewer and reporter access, a browser session, strict validation, durable SQLite storage, and duplicate detection. Kept the synthetic demo and protected the read-only JSON importer.
-- Added REST and architecture documentation, synthetic screenshots, security and contribution guidance, and least-privilege CI.
-- Retained the handoff's separation of dispatch observations, task checkpoints, and browser read times.
+### Explore the dashboard
+
+- Open the [interactive GitHub Pages demo](https://vinogradovvadim.github.io/agent-ops-dashboard/) with three fictional projects and fixed sample reports. No account, credentials, or installation are needed.
+- Inspect occupied workstations, queues, pending decisions, and per-agent checkpoint history. Hide, restore, and reorder rooms with keyboard, touch, or pointer controls.
+- Read the English or Russian README, inspect desktop and mobile screenshots, or watch the short animated walkthrough.
+
+### Use your own reports
+
+- Run on localhost with Node.js 22.13 or later without npm dependencies.
+- Load a prepared JSON snapshot or send validated snapshots to the localhost REST adapter. Recorded mode has separate viewer and reporter credentials. SQLite preserves the current snapshot and deduplication receipts.
+- See observation and checkpoint dates alongside the browser read time. Dispatch with no observation is marked unknown.
+
+### Develop and contribute
+
+- Added issue forms, a pull request template, a roadmap, and release notes validation.
+- CI checks Node.js 22 and 24 and audits the lockfile. Dependabot checks GitHub Actions and npm updates. Published releases deploy the demo, and a weekly workflow reports public repository counters.
+
+Direct agent collectors, Docker packaging, notifications, and time-series analytics are roadmap items.

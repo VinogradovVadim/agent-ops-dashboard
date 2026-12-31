@@ -1,7 +1,9 @@
 # Contributing
 
-Use Node.js 22.13 or newer. Start the synthetic demo with `npm start` and run `npm run check` and `npm test` before opening a pull request.
+Use Node.js 22.13 or newer. Start with `npm start`. Build the static demo with `npm run build:demo` and run `npm run check` plus `npm test` before opening a pull request.
 
-A useful issue describes the expected and observed behavior, the app and Node.js versions, and a reproduction using the synthetic demo or a fictional minimal snapshot. If changing the UI, check keyboard navigation and a narrow layout, and attach a synthetic screenshot showing the change. For adapter changes, document the field semantics and include tests for rejected input, missing observations, and repeated submissions.
+Use the bug or feature form to describe the expected and observed behavior, the app and Node.js versions, and a reproduction using the demo or a fictional minimal snapshot. See the [roadmap](docs/ROADMAP.md) for scoped work.
 
-Keep changes focused. Include attribution and license details for any added material. Remove private identifiers from contributions and exclude production reports, credentials, runtime logs and databases. Report vulnerabilities privately as described in the [security policy](SECURITY.md).
+Check keyboard navigation and a narrow viewport for UI changes. Attach a synthetic screenshot when it helps. For adapter changes, document which source fields are read and test rejected input, missing observations, and repeated submissions.
+
+Include licenses and attribution for material you add. Keep production reports, credentials, private identifiers, runtime logs and databases out of contributions. Report vulnerabilities privately using the [security policy](SECURITY.md).
