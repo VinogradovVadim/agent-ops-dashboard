@@ -44,6 +44,24 @@ Set `AOD_DB_PATH` to choose a private database file. The default is `.runtime/re
 | `POST /api/session` | Same-origin browser and viewer token | Accepts `{"token":"..."}`, returns 204 and sets a 12-hour HttpOnly session cookie. |
 | `DELETE /api/session` | Same-origin browser | Revokes the current browser session and returns 204. |
 
+### Try a fictional report
+
+Start the server in `--recorded` mode as above with a **new test database**:
+the example replaces the current snapshot. In another terminal at the
+repository root, set `AOD_REPORTER_TOKEN` to the server's reporter token
+and pass its IPv4 loopback address (use the port you started it on):
+
+```sh
+node scripts/submit-demo.mjs http://127.0.0.1:4178 --repeat
+```
+
+The script sends the projects, desks, events and dispatch from
+[`makeDemo()`](../fixtures/demo.mjs) with fresh observation times and
+`mode: "recorded"`. It reads no agent logs or private files. `--repeat`
+sends the same JSON and report ID twice. Expect `201 accepted`, then
+`200 duplicate` with the same receipt time. Omit `--repeat` to send once.
+Starting the script again creates a new report, not a retry.
+
 ### Submit a report
 
 Choose an opaque report ID of 8–80 characters. It must begin with an ASCII letter or digit and may contain letters, digits, dots, underscores, and dashes. Send it as `Idempotency-Key`. Reuse it after a timeout or uncertain response.

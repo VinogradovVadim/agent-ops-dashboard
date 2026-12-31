@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {execFile} from 'node:child_process';
 import {randomBytes} from 'node:crypto';
 import {once} from 'node:events';
 import {mkdtemp, rm} from 'node:fs/promises';
@@ -6,6 +7,8 @@ import http from 'node:http';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import test from 'node:test';
+import {fileURLToPath} from 'node:url';
+import {promisify} from 'node:util';
 import {makeDemo} from '../fixtures/demo.mjs';
 import {createDashboard} from '../server.mjs';
 import {openReportStore} from '../src/store.mjs';
@@ -176,4 +179,41 @@ test('accepted report and deduplication survive opening the database again', asy
 
 test('viewer and reporter credentials must be separate', () => {
   assert.throws(() => createDashboard(null, {viewerToken: viewing, reporterToken: viewing}), /AOD_REPORTER_TOKEN/);
+});
+
+const example = fileURLToPath(new URL('../scripts/submit-demo.mjs', import.meta.url));
+const runExample = (args, token) => promisify(execFile)(process.execPath, [example, ...args], {
+  env: {AOD_REPORTER_TOKEN: token},
+});
+
+test('REST example submits a fresh recorded fixture and retries the same report', async t => {
+  const {store} = await storeFor(t);
+  const ids = [];
+  const recording = {
+    ...store,
+    accept(id, snapshot) {
+      ids.push(id);
+      return store.accept(id, snapshot);
+    },
+  };
+  const base = await serve(t, null, {viewerToken: viewing, reporterToken: reporting, store: recording});
+  const start = makeDemo();
+  const {stdout} = await runExample([base, '--repeat'], reporting);
+  const [first, second] = stdout.trim().split('\n');
+  assert.match(first, /^201 accepted /);
+  assert.equal(second, first.replace('201 accepted', '200 duplicate'));
+  assert.equal(ids.length, 2);
+  assert.equal(ids[0], ids[1]);
+  const snapshot = store.latest();
+  assert.equal(snapshot.mode, 'recorded');
+  assert.deepEqual(snapshot.projects, start.projects);
+  assert.ok(snapshot.dispatch.observedAt >= start.dispatch.observedAt);
+  assert.ok(snapshot.dispatch.observedAt <= makeDemo().dispatch.observedAt);
+});
+
+test('REST example rejects a remote address, missing credentials and a refused report', async t => {
+  const base = await serve(t, makeDemo());
+  await assert.rejects(runExample(['https://example.invalid'], reporting), {stderr: /Usage:/});
+  await assert.rejects(runExample([base], ''), {stderr: /AOD_REPORTER_TOKEN/});
+  await assert.rejects(runExample([base], reporting), {stderr: /HTTP 405/});
 });
