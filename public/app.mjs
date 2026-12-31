@@ -85,6 +85,7 @@ function setMode(value) {
     ? 'Fictional reports with a fixed observation time.'
     : 'Fictional project and dispatch reports.';
   $('caption').textContent = mode === 'demo' ? demoCaption : 'Reports submitted by your local adapter.';
+  $('demo-links').hidden = !demoClock;
 }
 
 function layoutKey() {

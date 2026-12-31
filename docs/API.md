@@ -18,6 +18,14 @@ npm start -- --snapshot /path/to/snapshot.json
 
 The server reads it once at startup and serves it as a recorded snapshot. Enter the viewer token in the dashboard. Restart the process to read a revised file.
 
+### Import a Codex CLI run
+
+The [Codex report script](../scripts/codex-report.mjs) reads one fresh [Codex CLI JSONL run](https://learn.chatgpt.com/docs/non-interactive-mode#make-output-machine-readable) from standard input. It accepts a single started turn with a confirmed completed or failed outcome. Use `--sample` to try the same import path with fictional input. See the [command-line examples](../README.md#import-a-codex-run).
+
+The script takes only the event type from the provider stream. Names and task labels are supplied by the operator. Keep task labels free of private content. The script discards prompts, commands, messages, reasoning, provider IDs, usage, and error bodies. Timestamp fields record when the importer received the lifecycle events. This report leaves dispatch unknown because the stream does not establish queue sizes or occupied slots.
+
+The script writes a standalone report for one agent. Use `--out` with a new file path and open that file in snapshot mode. It refuses to overwrite an existing file, or to emit a report from a stream without a confirmed outcome. A producer that needs to preserve other rooms must combine data into a full snapshot before using the REST adapter.
+
 ## Accept REST reports
 
 Set `AOD_VIEWER_TOKEN` and `AOD_REPORTER_TOKEN` to **two separately generated** tokens. POSIX shells use `export NAME=value`. In PowerShell, use `$env:NAME = 'value'`. Supply the actual values privately or inject them with your secret manager.

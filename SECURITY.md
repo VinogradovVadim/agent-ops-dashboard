@@ -1,6 +1,6 @@
 # Security policy
 
-The supported release line is 0.1.x. Use the latest patch in that line.
+The supported release line is 0.2.x. Use the latest patch in that line.
 
 Report suspected vulnerabilities through the repository's private vulnerability reporting feature if it is enabled. Otherwise contact the maintainer privately through their public GitHub profile. Share the affected version, a concise synthetic reproduction, and the likely impact. Keep credentials, customer data, private reports and operational details out of public issues.
 

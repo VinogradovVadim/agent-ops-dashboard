@@ -22,6 +22,7 @@ test('static demo is a deterministic, self-contained Pages artifact', async t =>
   assert.ok(Number.isFinite(now));
   assert.match(html, /src="\.\/app\.js"/);
   assert.match(html, /href="\.\/style\.css"/);
+  assert.match(html, /github\.com\/VinogradovVadim\/agent-ops-dashboard#import-a-codex-run/);
   assert.match(app, /from '\.\/model\.js'/);
   const fixture = new URL('snapshot.json', output);
   const before = await readFile(fixture, 'utf8');

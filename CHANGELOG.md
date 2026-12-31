@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.0
+
+- Import one Codex CLI run from its documented JSON event stream. Review its start and confirmed outcome as a local report.
+- Try the same command with a fictional run and no model activity. The importer discards raw item payloads, provider IDs, errors, and usage information.
+- Follow the hosted demo links to the Codex import guide and the GitHub project.
+
+The initial importer creates a standalone file per run. Queue and slot states remain unknown, and ongoing collection across sessions is a roadmap item.
+
 ## 0.1.0
 
 ### Explore the dashboard

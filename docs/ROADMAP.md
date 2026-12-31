@@ -1,6 +1,6 @@
 # Roadmap
 
-Agent Ops Dashboard helps one operator supervise several projects from a trusted workstation. Today it accepts a local file or an authenticated REST snapshot. Project, slot and task facts can come from different reporting sources.
+Agent Ops Dashboard helps one operator supervise several projects from a trusted workstation. Today it accepts a local file or an authenticated REST snapshot and can import lifecycle checkpoints from one Codex CLI run. Project, slot and task facts can come from different reporting sources.
 
 ## What informed the priorities
 
@@ -14,7 +14,7 @@ The [OpenCode handoff issue in NosytLabs/agent-office](https://github.com/NosytL
 
 1. **Make reports easy to produce.** Add a small CLI importer with dry-run validation and a provider-independent example. Document stable IDs, complete snapshots, retry behavior, and the fields needed for a decision or slot.
 2. **Improve queue and project supervision.** Group waiting tasks by reason and age. Support finer project-level freshness where the source provides it. Preserve a distinct unknown state. Rooms and project filters already work.
-3. **Test a Codex CLI collector.** Start with selected lifecycle events from [codex exec JSON output](https://developers.openai.com/blog/eval-skills). Make it opt-in for runs the user initiates, discard raw content, and use fictional events in CI. Evaluate the official SDK where it simplifies a documented use case.
+3. **Extend the Codex CLI importer.** The first release of the importer uses selected lifecycle events from [codex exec JSON output](https://developers.openai.com/blog/eval-skills). Evaluate opt-in collection across multiple runs, stable local run identifiers, and restart behavior. Continue testing with fictional events in CI. Evaluate the official SDK where it simplifies a documented use case.
 4. **Publish a minimal Docker setup.** Keep the host-side default bound to loopback. Verify access controls and persistent SQLite storage before documenting recorded mode in a container.
 
 ## After the first adapter is validated

@@ -13,6 +13,7 @@ The hosted demo uses the same browser module. The Pages build copies an explicit
 | Persistence | `src/store.mjs` | Commits the current snapshot and deduplication receipt in one SQLite transaction. |
 | Viewer | `public/` | Renders room maps, queue, decisions, agent details and checkpoint history. Keeps layout preferences in browser storage. |
 | Public demo build | `scripts/build-demo.mjs` | Packages six static files under `dist/demo` for the GitHub Pages release workflow. |
+| Codex CLI import | `scripts/codex-report.mjs` | Converts one explicitly supplied CLI event stream into a standalone report with lifecycle checkpoints. |
 
 An operator or external adapter reduces authorized inputs to the [snapshot contract](SNAPSHOT.md). The app validates the submitted snapshot before making it available. It sorts and filters confirmed history for display and computes freshness against the reported observation time. The read timestamp belongs to the browser. The receipt timestamp records when the local API first accepted a report.
 
