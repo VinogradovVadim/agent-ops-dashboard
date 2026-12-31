@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Agent Ops Dashboard</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to dashboard</a>
+  <header class="site-header">
+    <div class="shell top">
+      <a class="brand" href="#main"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Agent Ops Dashboard</a>
+      <nav aria-label="Dashboard sections" id="navigation" hidden>
+        <a href="#rooms">Rooms</a>
+        <a href="#agents">Agents</a>
+        <a href="#queue">Queue</a>
+        <a href="#activity">History</a>
+      </nav>
+      <div class="header-actions">
+        <span id="mode" class="mode" hidden></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell dashboard" id="main">
+    <div class="intro">
+      <div>
+        <h1>Team workspace</h1>
+        <p id="caption">Loading the local dashboard…</p>
+      </div>
+      <div class="intro-actions">
+        <div class="project-control" id="project-control" hidden>
+          <label for="project">Project</label>
+          <select id="project"></select>
+        </div>
+        <button id="refresh" class="control" type="button">Refresh</button>
+        <button id="logout" class="control" type="button" hidden>Sign out</button>
+      </div>
+    </div>
+
+    <p class="notice" id="notice" role="status" hidden></p>
+    <form class="panel login" id="login" hidden>
+      <h2>Unlock recorded reports</h2>
+      <label for="viewer-token">Viewer token</label>
+      <div class="login-input">
+        <input id="viewer-token" type="password" required autocomplete="off" spellcheck="false">
+        <button class="control primary" type="submit">Unlock</button>
+      </div>
+    </form>
+
+    <div id="dashboard-data" hidden>
+      <dl class="overview" id="facts" aria-label="Workspace overview"></dl>
+
+      <section id="rooms" aria-labelledby="rooms-title">
+        <div class="section-head">
+          <h2 id="rooms-title">Project rooms</h2>
+          <button id="toggle-rooms" class="control" type="button" aria-expanded="true" aria-controls="room-layout">Hide map</button>
+        </div>
+        <div id="room-layout">
+          <div id="map" class="room-grid"></div>
+          <div id="recovery" class="hidden-list" hidden></div>
+        </div>
+      </section>
+
+      <div class="columns">
+        <section id="agents" aria-labelledby="agents-title">
+          <div class="section-head">
+            <h2 id="agents-title">Agents</h2>
+            <div class="filter-control">
+              <label for="filter">Show</label>
+              <select id="filter">
+                <option value="all">All agents</option>
+                <option value="occupied">Observed in slots</option>
+                <option value="waiting_owner">Needs answer</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+          </div>
+          <div id="agent-list" class="panel rows"></div>
+          <div id="agent-pages"></div>
+        </section>
+
+        <aside class="operations" aria-label="Dispatch and decisions">
+          <section id="queue" aria-labelledby="queue-title">
+            <div class="section-head"><h2 id="queue-title">Slots &amp; queue</h2></div>
+            <div id="capacity" class="panel"></div>
+            <div id="queue-pages"></div>
+          </section>
+          <section id="decisions" aria-labelledby="decisions-title">
+            <div class="section-head"><h2 id="decisions-title">Needs a response</h2></div>
+            <div id="decisions-list" class="panel rows"></div>
+            <div id="decision-pages"></div>
+          </section>
+        </aside>
+      </div>
+
+      <section id="activity" aria-labelledby="activity-title">
+        <div class="section-head"><h2 id="activity-title">Confirmed activity</h2></div>
+        <div id="events" class="panel"></div>
+        <div id="activity-pages"></div>
+      </section>
+
+      <footer><dl class="source" id="source" aria-label="Source timestamps"></dl></footer>
+    </div>
+  </main>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <h2 id="detail-title">Agent</h2>
+      <button class="control" id="close-detail" type="button" autofocus>Close</button>
+    </div>
+    <div id="detail-body"></div>
+    <div id="detail-pages"></div>
+  </dialog>
+
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+*.pem
+*.key
+*.pfx
+*.log
+.runtime/
+coverage/
+recorded-data/
+.DS_Store
+Thumbs.db

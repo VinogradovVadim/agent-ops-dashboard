@@ -1,0 +1,16 @@
+{
+  "name": "agent-ops-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local dashboard for reported agent operations",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test",
+    "check": "node --check server.mjs && node --check public/app.mjs && node --check src/model.mjs && node --check src/auth.mjs && node --check src/store.mjs && node --check fixtures/demo.mjs"
+  }
+}
